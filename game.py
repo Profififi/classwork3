@@ -1,6 +1,5 @@
 import random
 
-# Базовый класс для персонажа
 class Character:
     def __init__(self, name, hp, attack, defense):
         self.name = name
@@ -16,7 +15,6 @@ class Character:
     def is_alive(self):
         return self.hp > 0
 
-# Класс Рыцарь
 class Knight(Character):
     def heal(self):
         self.hp += 15
@@ -27,7 +25,6 @@ class Knight(Character):
         print(f"{self.name} делает мощную атаку! (урон = {dmg})")
         return dmg
 
-# Класс Дракон
 class Dragon(Character):
     def fire_breath(self):
         print(f"{self.name} использует Огненное дыхание!")
@@ -37,7 +34,6 @@ class Dragon(Character):
         print(f"{self.name} бьет хвостом!")
         return self.attack
 
-# Игра
 def play_game():
     knight = Knight("Рыцарь", hp=60, attack=15, defense=5)
     dragon = Dragon("Дракон", hp=70, attack=17, defense=3)
@@ -51,7 +47,6 @@ def play_game():
         print(f"\n--- Ход {turn} ---")
         print(f"Ваш hp: {knight.hp}, hp дракона: {dragon.hp}")
 
-        # Выбор действия игрока
         print("Выберите действие:\n1 - Атака\n2 - Лечение\n3 - Сильная атака")
         player_choise = input("Ваш выбор: ")
 
@@ -67,11 +62,9 @@ def play_game():
             print("Неверный выбор, пропуск хода.")
             dmg = 0
 
-        # Получение урона драконом
         if dmg > 0:
             dragon.receive_damage(dmg)
 
-        # Действие дракона (рандом)
         if dragon.is_alive():
             move = random.choice(['fire_breath', 'tail_whip'])
             if move == 'fire_breath':
@@ -80,14 +73,11 @@ def play_game():
                 dmg_dragon = dragon.tail_whip()
             knight.receive_damage(dmg_dragon)
 
-    # Концовки
     if knight.is_alive():
         if knight.hp > 30:
             print("Вы победили дракона и спасли деревню! (лучшая концовка)")
         elif knight.hp > 0:
             print("Вы победили, но тяжело ранены... (нейтральная концовка)")
-        else:
-            print("Вы пали, но сразили дракона ценой жизни. (трагическая концовка)")
     else:
         print("Дракон победил! (плохая концовка)")
 
